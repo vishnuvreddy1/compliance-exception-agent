@@ -1,0 +1,89 @@
+openapi: 3.0.1
+info:
+  title: Compliance Document Validation API
+  version: 1.0.0
+servers:
+  - url: https://YOUR-FUNCTION-APP.azurewebsites.net/api
+paths:
+  /validate-document:
+    post:
+      summary: Validate extracted document data
+      operationId: ValidateDocument
+      parameters:
+        - name: code
+          in: query
+          required: true
+          schema:
+            type: string
+          description: Azure Function key.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/DocumentValidationRequest"
+      responses:
+        "200":
+          description: Validation result.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DocumentValidationResponse"
+components:
+  schemas:
+    DocumentValidationRequest:
+      type: object
+      required:
+        - documentId
+        - documentType
+        - extractedFields
+      properties:
+        documentId:
+          type: string
+        documentType:
+          type: string
+          enum:
+            - invoice
+            - contract
+            - compliance_form
+        sourceUrl:
+          type: string
+        confidence:
+          type: number
+        extractedFields:
+          type: object
+          additionalProperties: true
+    DocumentValidationResponse:
+      type: object
+      properties:
+        documentId:
+          type: string
+        documentType:
+          type: string
+        isValid:
+          type: boolean
+        status:
+          type: string
+        exceptions:
+          type: array
+          items:
+            $ref: "#/components/schemas/ValidationIssue"
+        warnings:
+          type: array
+          items:
+            $ref: "#/components/schemas/ValidationIssue"
+        normalizedFields:
+          type: object
+          additionalProperties: true
+        anomalyResult:
+          type: object
+          additionalProperties: true
+    ValidationIssue:
+      type: object
+      properties:
+        rule:
+          type: string
+        severity:
+          type: string
+        message:
+          type: string

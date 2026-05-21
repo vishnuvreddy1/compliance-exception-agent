@@ -1,0 +1,13 @@
+{
+  "documentId": "DOC-CON-001",
+  "documentType": "contract",
+  "sourceUrl": "https://contoso.sharepoint.com/sites/compliance/Incoming/contract-001.pdf",
+  "confidence": 0.9,
+  "extractedFields": {
+    "vendorName": "Fabrikam Industrial",
+    "contractId": "CT-2026-104",
+    "effectiveDate": "2026-06-01",
+    "expirationDate": "2027-06-01",
+    "complianceCategory": "Vendor"
+  }
+}

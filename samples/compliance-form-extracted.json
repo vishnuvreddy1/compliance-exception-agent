@@ -1,0 +1,15 @@
+{
+  "documentId": "DOC-CMP-001",
+  "documentType": "compliance_form",
+  "sourceUrl": "https://contoso.sharepoint.com/sites/compliance/Incoming/compliance-form-001.pdf",
+  "confidence": 0.88,
+  "extractedFields": {
+    "vendorName": "Northwind Traders",
+    "formType": "Supplier Safety Certification",
+    "certificationDate": "2026-04-15",
+    "authorizedSigner": "Jordan Lee",
+    "requiresRenewal": true,
+    "renewalDate": "2027-04-15",
+    "complianceCategory": "Safety"
+  }
+}

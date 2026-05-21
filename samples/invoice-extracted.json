@@ -1,0 +1,15 @@
+{
+  "documentId": "DOC-INV-001",
+  "documentType": "invoice",
+  "sourceUrl": "https://contoso.sharepoint.com/sites/compliance/Incoming/invoice-001.pdf",
+  "confidence": 0.93,
+  "extractedFields": {
+    "vendorName": "Contoso Supplies",
+    "invoiceNumber": "INV-1042",
+    "invoiceDate": "2026-05-18",
+    "dueDate": "2026-06-17",
+    "totalAmount": "4920.55",
+    "purchaseOrder": "PO-88301",
+    "complianceCategory": "Financial"
+  }
+}
